@@ -25,6 +25,8 @@ if __name__ == '__main__':
         run(CSC, *FLAGS, '/main:Guards', '/out:' + str(guard), 'PrismRush.cs',
             str(ROOT / 'tests/GuardTests.cs'), cwd=NATIVE)
         run(guard)
+        selector = subprocess.check_output([guard, '--selector'], text=True, cwd=ROOT).strip()
+        run(sys.executable, 'tests/playback.py', selector)
     run('node', '--test', *sorted((ROOT / 'tests').glob('*.test.mjs')))
     for suite in ('native', 'setup', 'ytdlp_native', 'distribution', 'brave', 'studio',
                   'link', 'linkpermissions', 'post', 'startup'):

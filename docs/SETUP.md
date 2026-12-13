@@ -2,7 +2,7 @@
 
 # Set up PrismRush on Windows x64
 
-The extension provides the editor. Its companion program downloads and encodes video. Both are in the [Windows ZIP](https://github.com/achivednothing/PrismRush/releases/download/v0.3.1/PrismRush-v0.3.1-Windows-x64.zip). GitHub’s automatic **Source code** archives do not include the compiled programs.
+The extension provides the editor. Its companion program downloads and encodes video. Both are in the [Windows ZIP](https://github.com/achivednothing/PrismRush/releases/download/v0.3.2/PrismRush-v0.3.2-Windows-x64.zip). GitHub’s automatic **Source code** archives do not include the compiled programs.
 
 ## 1. Prepare Windows
 
@@ -29,10 +29,10 @@ If a tool is missing, fix its path first. If several copies appear, check which 
 
 ## 2. Verify and extract
 
-The packaged Windows programs are **unsigned**. Compare the ZIP's SHA-256 with [SHA256SUMS.txt](https://github.com/achivednothing/PrismRush/releases/download/v0.3.1/SHA256SUMS.txt) before opening it. From PowerShell in your download folder:
+The packaged Windows programs are **unsigned**. Compare the ZIP's SHA-256 with [SHA256SUMS.txt](https://github.com/achivednothing/PrismRush/releases/download/v0.3.2/SHA256SUMS.txt) before opening it. From PowerShell in your download folder:
 
 ```powershell
-Get-FileHash .\PrismRush-v0.3.1-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\PrismRush-v0.3.2-Windows-x64.zip -Algorithm SHA256
 ```
 
 A matching hash checks file integrity, not publisher identity. If the hash differs or you don't trust the build, stop. The [source build guide](BUILD.md) is an alternative.
@@ -40,7 +40,7 @@ A matching hash checks file integrity, not publisher identity. If the hash diffe
 Use **Extract All**. Move the extracted folder to a permanent, writable location under your account **before** running setup. It should look like this:
 
 ```text
-PrismRush-v0.3.1-Windows-x64/
+PrismRush-v0.3.2-Windows-x64/
   Setup.cmd
   START-HERE.txt
   extension/   manifest.json, editor, worker, icons
@@ -52,7 +52,7 @@ PrismRush-v0.3.1-Windows-x64/
 1. Double-click `Setup.cmd`. Choose **I** to see the detected executables and output path. Confirm with **Y** only if you recognize the paths. **C** checks without installing. Do not run as administrator.
 2. In Brave, open `brave://extensions`. Enable **Developer mode**, click **Load unpacked** and select the `extension` folder containing `manifest.json`.
 3. Check that the ID is `memknhdihefpeohojahjhgdiamjfeedb`. Pin PrismRush in the Extensions menu. Click the camera to open the editor.
-4. [Download the SDR example](https://github.com/achivednothing/PrismRush/releases/download/v0.3.1/Afterglow-SDR.mp4). Drag it into the viewer and choose **Export HDR10**. Look for a 1080 × 1920 file in your Windows **Videos** folder under **PrismRush**. The sample is silent.
+4. [Download the SDR example](https://github.com/achivednothing/PrismRush/releases/download/v0.3.2/Afterglow-SDR.mp4). Drag it into the viewer and choose **Export HDR10**. Look for a 1080 × 1920 file in your Windows **Videos** folder under **PrismRush**. The sample is silent.
 
 For a terminal-only check from the extracted folder, run `.\Setup.cmd --check`. After installation, `registered` should be `true` and `conflict` should be `false`. The check prints local paths. Don't post them publicly.
 
@@ -69,6 +69,14 @@ For a terminal-only check from the extracted folder, run `.\Setup.cmd --check`. 
 
 ## Update or uninstall
 
-Finish active jobs first. In the **old** folder, run `Setup.cmd` and choose **R**. Remove the extension in `brave://extensions`. Saved video files stay in place. You can now delete the old app folder. To update, install the new release from its own permanent folder. If you only moved a dependency, remove and register the same helper again to refresh the recorded paths.
+Finish any downloads or exports and close all PrismRush editor tabs first.
+
+**In-place update from 0.3.1 to 0.3.2:**
+
+1. [Verify and extract](#2-verify-and-extract) the 0.3.2 ZIP into a separate folder.
+2. Copy only `native/PrismRush.exe` and `extension/manifest.json` from that folder over the matching files in your existing installation. Keep the installation path, `native/host.json` and `native/tools.json` unchanged.
+3. Open `brave://extensions` and click **Reload** on PrismRush. You don't need to rerun setup.
+
+**Full update or uninstall:** In the **old** folder, run `Setup.cmd` and choose **R**. Remove the extension in `brave://extensions`. Saved video files stay in place. You can now delete the old app folder. To update, install the new release from its own permanent folder. If you only moved a dependency, remove and register the same helper again to refresh the recorded paths.
 
 [Back to the editor guide](../README.md) · [What setup changes](PRIVACY.md)

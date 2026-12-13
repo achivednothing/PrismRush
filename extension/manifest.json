@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PrismRush — TikTok HDR Studio",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Download eligible TikTok playback MP4s directly with local yt-dlp. Preview and upscale SDR clips to HDR10 on Windows.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1H3G6qEvENVwLyW67sUp4igyRA3UuQgWYkbJBpplo5Mge497p3C0OpnFMUl8F/G6eWSpS4qbjbdjeKXJDMwi4/RoNVEI59hpqV8gT7JMD7iXjBoOd2O6sQ4eWFKRR0li6MBOYmjB+zac+qv0CD0HAluKvUNdJNxWLG/+ikXW6HKYelwCUX8AbDIb8DRiJZuOkZIxpeZ/DcY10NXgOXEr+yJHqOML2/tX87q46AK62oK5K5LdwNPI3EV49ruH3bod99Wm13ubnuiKTx9IaJhHcnRhT5Y0i6iRqh3brDh/cyWqFqPH3OiNLo8oMX/un+9rB5PV4pHR1zNPGQb0t1WvvQIDAQAB",
   "permissions": ["activeTab", "scripting", "nativeMessaging"],

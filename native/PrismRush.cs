@@ -196,6 +196,16 @@ internal static class PrismRush {
         CheckOutput(new FileInfo(staged).Length,src.videoLength,dst.videoLength,src.audioLength,dst.audioLength);
         CheckCancel(); File.Move(staged,dest); return dest;
     }
+    // Match yt-dlp's single playback ID and its codec/resolution/bitrate variants.
+    // Use the same allowlist for selection and validation, never the download rendition.
+    const string PlaybackId = @"(?:play|(?:h264|bytevc1)_[0-9]+p_[0-9]+(?:-[0-9]+)?)";
+    const string PlaybackSelector = "best[format_id~='^"+PlaybackId+"$'][ext=mp4][protocol=https]"+
+        "[vcodec!=none][acodec!=none][format_note!~=?'(?i)watermark'][filesize<=?209715200]";
+    static bool IsPlayback(string id,string marker) {
+        if(String.IsNullOrEmpty(marker) || marker.IndexOf("watermark",StringComparison.OrdinalIgnoreCase)>=0) return false;
+        string[] fields=marker.Split('|');
+        return fields.Length==3 && fields[0]==id && Regex.IsMatch(fields[1],@"\A"+PlaybackId+@"\z");
+    }
     static void Download(Map cfg,Map request) {
         string id=Get(request,"id"),handle=Get(request,"handle");
         if(!Regex.IsMatch(id,@"\A[0-9]{10,22}\z") || !Regex.IsMatch(handle,@"\A@[A-Za-z0-9_.-]{1,40}\z"))
@@ -213,7 +223,7 @@ internal static class PrismRush {
         string args="--ignore-config --no-plugin-dirs --no-js-runtimes --no-remote-components --no-cache-dir --no-playlist --use-extractors TikTok "+
             "--socket-timeout 15 --retries 1 --extractor-retries 1 --no-overwrites --no-part --no-mtime --fixup never --max-filesize 209715200 "+
             "--match-filters \"duration<=600 & !is_live\" --no-progress --no-simulate --print \"before_dl:%(id)s|%(format_id)s|%(format_note)s\" "+
-            "-f \"play[ext=mp4][protocol=https][vcodec!=none][acodec!=none][format_note!*=?watermark]\" -o in.mp4 -- https://www.tiktok.com/"+handle+"/video/"+id;
+            "--format-sort-force -S res -f \""+PlaybackSelector+"\" -o in.mp4 -- https://www.tiktok.com/"+handle+"/video/"+id;
         var info=new ProcessStartInfo(tool,args){WorkingDirectory=folder,UseShellExecute=false,CreateNoWindow=true,
             RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
         Send(new {type="fetching"});
@@ -235,13 +245,12 @@ internal static class PrismRush {
                     if(partial.Exists && partial.Length>MaxBytes) throw new Failure("The playback MP4 exceeds 200 MiB.");
                 }
                 p.WaitForExit();
-                if(unavailable) throw new Failure("No supported playback MP4. The watermarked copy was skipped.");
+                if(unavailable) throw new Failure("No compatible playback MP4 with sound was found. Watermarked downloads are disabled.");
                 if(p.ExitCode!=0) throw new Failure("yt-dlp couldn’t retrieve this public video. Check the link or update yt-dlp.");
             } finally { if(!p.HasExited) {try{p.Kill();p.WaitForExit(3000);}catch{}} }
         }
         if(first.IsCompleted) throw new Failure("Download cancelled.");
-        if(marker==null || !marker.StartsWith(id+"|play|",StringComparison.Ordinal) || marker.IndexOf("watermark",StringComparison.OrdinalIgnoreCase)>=0)
-            throw new Failure("No eligible playback MP4. The watermarked copy was skipped.");
+        if(!IsPlayback(id,marker)) throw new Failure("Could not verify the playback format or post ID. Nothing was saved.");
         var file=new FileInfo(path);
         if(!file.Exists || file.Length<16 || file.Length>MaxBytes) throw new Failure("No complete MP4 within the 200 MiB limit.");
         // Some play files have an extra nonstandard audio track outside mdat.
@@ -254,6 +263,7 @@ internal static class PrismRush {
         Clip clip=Inspect("in.mp4");
         if(clip.seconds>600 || !clip.audio) throw new Failure("Expected an MP4 with sound, up to 10 minutes long.");
         using(var stream=file.OpenRead()) {
+            // The extension protocol uses 'play' as a category, not the extractor's raw format ID.
             Send(new {type="file",id=id,format="play",bytes=stream.Length});
             byte[] data=new byte[196608];
             while(stream.Position<stream.Length) {

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.2](https://github.com/achivednothing/PrismRush/releases/tag/v0.3.2) · TikTok playback formats
+
+- PrismRush now selects the highest-resolution playback MP4 with audio from `play`, `h264_*` and `bytevc1_*`. If none qualify, it stops rather than falling back to the watermarked download.
+- [Upgrading from 0.3.1](docs/SETUP.md#update-or-uninstall) only requires replacing two files in place and reloading the extension.
+
 ## [0.3.1](https://github.com/achivednothing/PrismRush/releases/tag/v0.3.1) · First public release
 
 ### Import

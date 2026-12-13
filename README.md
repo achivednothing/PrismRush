@@ -5,13 +5,13 @@
 <p align="center"><strong>Save an eligible TikTok clip or open an MP4. Keep the original and export a brighter HDR10 copy on your PC.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/achivednothing/PrismRush/releases/download/v0.3.1/PrismRush-v0.3.1-Windows-x64.zip"><img src="docs/images/download.png" width="266" alt="Download PrismRush v0.3.1 for Windows x64"></a>
+  <a href="https://github.com/achivednothing/PrismRush/releases/download/v0.3.2/PrismRush-v0.3.2-Windows-x64.zip"><img src="docs/images/download.png" width="266" alt="Download PrismRush v0.3.2 for Windows x64"></a>
 </p>
 
 <p align="center">
   <a href="docs/SETUP.md">Installation</a> &nbsp; · &nbsp;
-  <a href="https://github.com/achivednothing/PrismRush/releases/tag/v0.3.1">Release notes</a> &nbsp; · &nbsp;
-  <a href="https://github.com/achivednothing/PrismRush/releases/download/v0.3.1/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
+  <a href="https://github.com/achivednothing/PrismRush/releases/tag/v0.3.2">Release notes</a> &nbsp; · &nbsp;
+  <a href="https://github.com/achivednothing/PrismRush/releases/download/v0.3.2/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
   <a href="docs/PRIVACY.md">Privacy</a> &nbsp; · &nbsp;
   <a href="docs/BUILD.md">Build from source</a>
 </p>
@@ -20,7 +20,7 @@
 
 ### Try the shot above
 
-**Afterglow** is a three-second, silent animation made for this release. Open the [SDR source · 540 × 960](https://github.com/achivednothing/PrismRush/releases/download/v0.3.1/Afterglow-SDR.mp4) in PrismRush and press **Export HDR10**. Or download the [finished HDR10 clip · 1080 × 1920](https://github.com/achivednothing/PrismRush/releases/download/v0.3.1/Afterglow-HDR10.mp4) to check playback before installing anything.
+**Afterglow** is a three-second, silent animation made for this release. Open the [SDR source · 540 × 960](https://github.com/achivednothing/PrismRush/releases/download/v0.3.2/Afterglow-SDR.mp4) in PrismRush and press **Export HDR10**. Or download the [finished HDR10 clip · 1080 × 1920](https://github.com/achivednothing/PrismRush/releases/download/v0.3.2/Afterglow-HDR10.mp4) to check playback before installing anything.
 
 ## Install on Windows
 
@@ -57,7 +57,7 @@ The browser shows an approximate SDR preview. The Windows helper resamples with 
 ## What works
 
 - **Input:** a standard square-pixel SDR MP4, up to 200 MiB, 10 minutes and 4K. The encoder rejects already-HDR and unsupported wide-gamut inputs.
-- **TikTok:** only save clips you own or have permission to use. PrismRush checks for a public video with downloads enabled. It requests the playback MP4 with sound through local yt-dlp and skips the separate watermarked download rendition. It doesn't remove marks embedded in the video. Some links won't offer an eligible format.
+- **TikTok:** only save clips you own or have permission to use. PrismRush checks for a public video with downloads enabled. It uses local yt-dlp to select the highest-resolution playback MP4 with audio from `play`, `h264_*` and `bytevc1_*`. If none qualify, PrismRush stops instead of using the watermarked download. It doesn't remove marks embedded in the video.
 - **Local processing:** the helper runs for the job. No PrismRush account, cloud encoder or analytics. TikTok downloads still contact TikTok and its media servers. [See the data flow and permissions.](docs/PRIVACY.md)
 
 [Report an issue](https://github.com/achivednothing/PrismRush/issues/new/choose) · [Test the encoder](docs/BUILD.md#run-the-checks) · [Changelog](CHANGELOG.md)

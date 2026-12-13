@@ -9,7 +9,7 @@ Build in a **fresh checkout**, separate from the folder registered with Brave. T
 Use Windows x64, Python 3.11 or later and the .NET Framework 4.x x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`. From PowerShell:
 
 ```powershell
-git clone --branch v0.3.1 https://github.com/achivednothing/PrismRush.git
+git clone --branch v0.3.2 https://github.com/achivednothing/PrismRush.git
 cd PrismRush
 python tools/build.py
 ```
