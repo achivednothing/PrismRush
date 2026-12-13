@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a problem with setup, a download, the preview or an HDR export.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Do not paste cookies, post links, setup JSON, private video, user paths or personal details."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Windows setup
+        - TikTok link or toolbar
+        - Local file or preview
+        - HDR10 export or playback
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and result
+      description: What did you do, what did you expect, and what happened instead? Include redacted error text if available.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: PrismRush, Brave and Windows versions
+    validations:
+      required: true
+  - type: textarea
+    id: clip
+    attributes:
+      label: Clip or tool details
+      description: Resolution, duration, HDR or SDR, tool versions, and whether the Afterglow sample works. No files or URLs needed.

@@ -1,0 +1,31 @@
+PRISMRUSH   /   HDR STUDIO                                      WINDOWS x64
+===========================================================================
+
+1. Extract the entire ZIP into a permanent, writable folder you control.
+   Keep the extension and native folders together. Do not run from the ZIP.
+
+2. Use Brave and .NET Framework 4.8. Put recent, trusted Windows builds of
+   ffmpeg.exe, ffprobe.exe and yt-dlp.exe on your user PATH. The FFmpeg build
+   must support 10-bit libx265, zscale, hue and AAC. These third-party tools
+   are not bundled. See the installation guide for links and PATH setup:
+   https://github.com/achivednothing/PrismRush/blob/main/docs/SETUP.md
+
+3. Double-click Setup.cmd. Choose I. Check the detected paths, then press Y
+   to register the helper for your Windows account. No administrator needed.
+   If another copy is registered, remove it from its original folder first.
+
+4. Open brave://extensions, turn on Developer mode, select Load unpacked
+   and choose the extension subfolder. Pin PrismRush in the Extensions menu.
+   The extension ID should be memknhdihefpeohojahjhgdiamjfeedb.
+
+5. Click the camera. Paste one eligible public TikTok video link and press
+   Download MP4, or drop in an SDR MP4 you have permission to edit.
+   Brave handles original downloads. Export HDR10 creates a separate file
+   in Videos\PrismRush. Keep the editor tab open until it finishes.
+
+The preview is SDR. For the exported file, use an HDR display and HEVC
+Main 10 player. Limit: 200 MiB, 10 minutes, 4K. Lower brightness before
+viewing if you are sensitive to bright highlights.
+
+Remove: choose R in this same Setup.cmd, then remove the extension in Brave.
+Saved video files are not deleted. Remove before moving the folder.
